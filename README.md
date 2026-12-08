@@ -33,7 +33,7 @@ Kirill yozuvidagi hujjat lotin yozuvidagi so'rov bilan ham topiladi (va aksincha
 Faqat **Docker** (Docker Compose bilan) kerak. Python, kutubxonalar, baza qo'lda o'rnatilmaydi.
 
 ```bash
-git clone https://github.com/<login>/hujjat-qidiruv.git
+git clone https://github.com/SamandarHijiakbarovich/Hujjat-qidiruv.git hujjat-qidiruv
 cd hujjat-qidiruv
 docker compose up -d --build
 ```
