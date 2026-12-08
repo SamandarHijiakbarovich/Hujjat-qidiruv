@@ -1,0 +1,68 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hujjatlar ichidan ma'no bo'yicha qidiruv</title>
+  <link rel="stylesheet" href="{% static 'search/style.css' %}">
+</head>
+<body>
+  {% csrf_token %}
+  <header class="hero">
+    <h1>Hujjatlar ichidan ma'no bo'yicha qidiruv</h1>
+    <p class="muted">So'z, ibora yoki gap yozing — tizim aynan shu so'zlar bo'lmasa ham ma'nosi yaqin joylarni topadi.</p>
+    <form id="search-form" class="search-box" role="search" autocomplete="off">
+      <input id="q" name="q" type="search" maxlength="500" autofocus
+             placeholder="Masalan: ish haqi qanday hisoblanadi" aria-label="Qidiruv matni">
+      <button type="submit" id="search-btn">Qidirish</button>
+    </form>
+    <div id="history" class="history" aria-label="Oxirgi so'rovlar"></div>
+    <div id="filter-note" class="filter-note" hidden></div>
+  </header>
+
+  <main class="layout">
+    <section class="results-col" aria-live="polite">
+      <div id="search-meta" class="muted"></div>
+      <ol id="results" class="results"></ol>
+      <div id="empty-state" class="empty">
+        <p>Natijalar shu yerda chiqadi. Avval o'ng tomondagi bo'limdan PDF hujjatlarni yuklang.</p>
+      </div>
+    </section>
+
+    <aside class="docs-col">
+      <h2>Hujjatlar <span id="doc-count" class="badge"></span></h2>
+      <label id="dropzone" class="dropzone">
+        <input id="file-input" type="file" accept="application/pdf,.pdf" multiple hidden>
+        <strong>PDF yuklash</strong>
+        <span class="muted">Fayllarni shu yerga tashlang yoki bosing (bitta fayl {{ max_upload_mb }} MB gacha)</span>
+        <progress id="upload-progress" max="100" value="0" hidden></progress>
+      </label>
+      <div id="upload-messages"></div>
+      <ul id="doc-list" class="doc-list">
+        {% for d in documents %}<li class="muted">{{ d.name }} — {{ d.get_status_display }}</li>{% endfor %}
+      </ul>
+      <p class="hint muted">Belgilangan hujjatlar bo'yicha qidiriladi. Hech biri belgilanmasa — barcha tayyor hujjatlar bo'yicha.</p>
+      <p class="hint muted">Model: <code>{{ model_name }}</code></p>
+    </aside>
+  </main>
+
+  <template id="result-tpl">
+    <li class="result">
+      <div class="result-head">
+        <span class="rank"></span>
+        <a class="doc-name" target="_blank" rel="noopener"></a>
+        <span class="page"></span>
+        <span class="score" title="So'rovga o'xshashlik"></span>
+      </div>
+      <div class="bar"><span></span></div>
+      <p class="snippet"></p>
+      <div class="result-foot muted">
+        <span class="breakdown"></span>
+        <a class="open-pdf" target="_blank" rel="noopener">PDFda shu sahifani ochish ↗</a>
+      </div>
+    </li>
+  </template>
+
+  <script src="{% static 'search/app.js' %}"></script>
+</body>
+</html>
