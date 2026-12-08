@@ -1,0 +1,7 @@
+# torch alohida o'rnatiladi (CPU versiyasi, Dockerfile'ga qarang)
+Django==5.2.20
+sentence-transformers==6.3.0
+pymupdf==2.2
+numpy>=2.0,<3
+gunicorn==27.0.1
+whitenoise==6.12.0
