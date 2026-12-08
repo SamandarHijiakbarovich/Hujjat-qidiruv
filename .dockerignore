@@ -1,0 +1,8 @@
+.venv
+.git
+data
+staticfiles
+docs
+**/__pycache__
+**/*.pyc
+*.sqlite3

@@ -1,0 +1,19 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        EMBEDDING_MODEL: ${EMBEDDING_MODEL:-intfloat/multilingual-e5-base}
+    image: hujjat-qidiruv:latest
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - appdata:/data  # SQLite baza va yuklangan PDFlar
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-please-change-this-secret-key}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-*}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
+    restart: unless-stopped
+
+volumes:
+  appdata:
